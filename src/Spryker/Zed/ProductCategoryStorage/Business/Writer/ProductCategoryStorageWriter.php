@@ -11,6 +11,7 @@ use ArrayObject;
 use Generated\Shared\Transfer\ProductAbstractCategoryStorageTransfer;
 use Spryker\Zed\ProductCategoryStorage\Business\Reader\ProductAbstractReaderInterface;
 use Spryker\Zed\ProductCategoryStorage\Business\Reader\ProductCategoryStorageReaderInterface;
+use Spryker\Zed\ProductCategoryStorage\Business\Trigger\ProductCategoryPublishEventTriggerInterface;
 use Spryker\Zed\ProductCategoryStorage\Dependency\Facade\ProductCategoryStorageToStoreFacadeInterface;
 use Spryker\Zed\ProductCategoryStorage\Persistence\ProductCategoryStorageEntityManagerInterface;
 use Spryker\Zed\ProductCategoryStorage\Persistence\ProductCategoryStorageRepositoryInterface;
@@ -53,13 +54,16 @@ class ProductCategoryStorageWriter implements ProductCategoryStorageWriterInterf
      */
     protected $productCategoryStorageConfig;
 
+    protected ProductCategoryPublishEventTriggerInterface $productCategoryPublishEventTrigger;
+
     public function __construct(
         ProductCategoryStorageRepositoryInterface $productCategoryStorageRepository,
         ProductCategoryStorageEntityManagerInterface $productCategoryStorageEntityManager,
         ProductCategoryStorageToStoreFacadeInterface $storeFacade,
         ProductAbstractReaderInterface $productAbstractReader,
         ProductCategoryStorageReaderInterface $productCategoryStorageReader,
-        ProductCategoryStorageConfig $productCategoryStorageConfig
+        ProductCategoryStorageConfig $productCategoryStorageConfig,
+        ProductCategoryPublishEventTriggerInterface $productCategoryPublishEventTrigger
     ) {
         $this->productCategoryStorageRepository = $productCategoryStorageRepository;
         $this->productCategoryStorageEntityManager = $productCategoryStorageEntityManager;
@@ -67,6 +71,7 @@ class ProductCategoryStorageWriter implements ProductCategoryStorageWriterInterf
         $this->productAbstractReader = $productAbstractReader;
         $this->productCategoryStorageReader = $productCategoryStorageReader;
         $this->productCategoryStorageConfig = $productCategoryStorageConfig;
+        $this->productCategoryPublishEventTrigger = $productCategoryPublishEventTrigger;
     }
 
     /**
@@ -77,7 +82,7 @@ class ProductCategoryStorageWriter implements ProductCategoryStorageWriterInterf
     public function writeCollection(array $productAbstractIds): void
     {
         $writeCollectionBatchSize = $this->productCategoryStorageConfig->getWriteCollectionBatchSize();
-        $productAbstractIdsBatchCollection = array_chunk($productAbstractIds, $writeCollectionBatchSize);
+        $productAbstractIdsBatchCollection = array_chunk($productAbstractIds, max(1, $writeCollectionBatchSize));
 
         foreach ($productAbstractIdsBatchCollection as $productAbstractIdsBatch) {
             $this->writeCollectionByBatch($productAbstractIdsBatch);
@@ -100,7 +105,24 @@ class ProductCategoryStorageWriter implements ProductCategoryStorageWriterInterf
         $productAbstractIds = $this->productAbstractReader
             ->getProductAbstractIdsByCategoryIds($relatedCategoryIds);
 
-        $this->writeCollection($productAbstractIds);
+        $this->writeCategoryProductAbstractCollection($productAbstractIds);
+    }
+
+    /**
+     * @param array<int> $productAbstractIds
+     */
+    public function writeCategoryProductAbstractCollection(array $productAbstractIds): void
+    {
+        // One row per product-category pair: a product in several categories of the subtree comes back several times.
+        $productAbstractIds = array_values(array_unique($productAbstractIds));
+
+        if (count($productAbstractIds) <= $this->productCategoryStorageConfig->getCategoryProductAbstractPublishThreshold()) {
+            $this->writeCollection($productAbstractIds);
+
+            return;
+        }
+
+        $this->productCategoryPublishEventTrigger->triggerProductCategoryPublishEvents($productAbstractIds);
     }
 
     /**

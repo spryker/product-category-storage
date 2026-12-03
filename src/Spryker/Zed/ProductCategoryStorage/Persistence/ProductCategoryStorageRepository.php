@@ -21,6 +21,7 @@ use Orm\Zed\Store\Persistence\Map\SpyStoreTableMap;
 use Orm\Zed\Url\Persistence\Map\SpyUrlTableMap;
 use Propel\Runtime\ActiveQuery\ModelCriteria;
 use Spryker\Zed\Kernel\Persistence\AbstractRepository;
+use Spryker\Zed\PropelOrm\Business\Model\Formatter\OptimizedSimpleArrayFormatter;
 use Spryker\Zed\PropelOrm\Business\Runtime\ActiveQuery\Criteria;
 use Spryker\Zed\Synchronization\Persistence\Propel\Formatter\SynchronizationDataTransferObjectFormatter;
 
@@ -136,6 +137,7 @@ class ProductCategoryStorageRepository extends AbstractRepository implements Pro
             ->joinDescendantNode()
             ->withColumn(SpyCategoryNodeTableMap::COL_FK_CATEGORY, static::COL_FK_CATEGORY)
             ->select([static::COL_FK_CATEGORY])
+            ->setFormatter(new OptimizedSimpleArrayFormatter())
             ->find()
             ->getData();
     }
@@ -222,7 +224,9 @@ class ProductCategoryStorageRepository extends AbstractRepository implements Pro
         return $this->getFactory()
             ->getProductCategoryPropelQuery()
             ->filterByFkCategory_In($categoryIds)
+            ->distinct()
             ->select(SpyProductCategoryTableMap::COL_FK_PRODUCT_ABSTRACT)
+            ->setFormatter(new OptimizedSimpleArrayFormatter())
             ->find()
             ->getData();
     }

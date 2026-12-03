@@ -90,4 +90,8 @@
     <transfer name="CategoryPathNodeCollection" strict="true">
         <property name="nodes" type="CategoryPathNode[]" singular="node" description="The categories of a product with the categories above them; the categories without a parent among them are the top level."/>
     </transfer>
+
+    <transfer name="EventEntity">
+        <property name="id" type="int"/>
+    </transfer>
 </transfers>

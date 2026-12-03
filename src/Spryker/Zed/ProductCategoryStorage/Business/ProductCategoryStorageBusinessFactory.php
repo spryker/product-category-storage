@@ -7,6 +7,7 @@
 
 namespace Spryker\Zed\ProductCategoryStorage\Business;
 
+use Spryker\Zed\Event\Business\EventFacadeInterface;
 use Spryker\Zed\Kernel\Business\AbstractBusinessFactory;
 use Spryker\Zed\ProductCategoryStorage\Business\Builder\CategoryTreeBuilder;
 use Spryker\Zed\ProductCategoryStorage\Business\Builder\CategoryTreeBuilderInterface;
@@ -16,6 +17,8 @@ use Spryker\Zed\ProductCategoryStorage\Business\Reader\ProductAbstractReader;
 use Spryker\Zed\ProductCategoryStorage\Business\Reader\ProductAbstractReaderInterface;
 use Spryker\Zed\ProductCategoryStorage\Business\Reader\ProductCategoryStorageReader;
 use Spryker\Zed\ProductCategoryStorage\Business\Reader\ProductCategoryStorageReaderInterface;
+use Spryker\Zed\ProductCategoryStorage\Business\Trigger\ProductCategoryPublishEventTrigger;
+use Spryker\Zed\ProductCategoryStorage\Business\Trigger\ProductCategoryPublishEventTriggerInterface;
 use Spryker\Zed\ProductCategoryStorage\Business\Writer\Category\ProductCategoryStorageByCategoryEventsWriter;
 use Spryker\Zed\ProductCategoryStorage\Business\Writer\Category\ProductCategoryStorageByCategoryEventsWriterInterface;
 use Spryker\Zed\ProductCategoryStorage\Business\Writer\CategoryAttribute\ProductCategoryStorageByCategoryAttributeEventsWriter;
@@ -52,7 +55,21 @@ class ProductCategoryStorageBusinessFactory extends AbstractBusinessFactory
             $this->createProductAbstractReader(),
             $this->createProductCategoryStorageReader(),
             $this->getConfig(),
+            $this->createProductCategoryPublishEventTrigger(),
         );
+    }
+
+    public function createProductCategoryPublishEventTrigger(): ProductCategoryPublishEventTriggerInterface
+    {
+        return new ProductCategoryPublishEventTrigger(
+            $this->getEventFacade(),
+            $this->getConfig(),
+        );
+    }
+
+    public function getEventFacade(): EventFacadeInterface
+    {
+        return $this->getProvidedDependency(ProductCategoryStorageDependencyProvider::FACADE_EVENT);
     }
 
     public function createProductCategoryStorageDeleter(): ProductCategoryStorageDeleterInterface

@@ -53,7 +53,7 @@ class ProductCategoryStorageByCategoryStoreEventsWriter implements ProductCatego
 
         $productAbstractIds = $this->productAbstractReader->getProductAbstractIdsByCategoryIds($categoryIds);
 
-        $this->productCategoryStorageWriter->writeCollection($productAbstractIds);
+        $this->productCategoryStorageWriter->writeCategoryProductAbstractCollection($productAbstractIds);
     }
 
     /**
@@ -66,6 +66,6 @@ class ProductCategoryStorageByCategoryStoreEventsWriter implements ProductCatego
         $categoryIds = $this->eventBehaviorFacade->getEventTransferIds($eventEntityTransfers);
         $productAbstractIds = $this->productAbstractReader->getProductAbstractIdsByCategoryIds($categoryIds);
 
-        $this->productCategoryStorageWriter->writeCollection($productAbstractIds);
+        $this->productCategoryStorageWriter->writeCategoryProductAbstractCollection($productAbstractIds);
     }
 }

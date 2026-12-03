@@ -11,6 +11,7 @@ use Orm\Zed\Category\Persistence\SpyCategoryClosureTableQuery;
 use Orm\Zed\Category\Persistence\SpyCategoryNodeQuery;
 use Orm\Zed\Product\Persistence\SpyProductAbstractLocalizedAttributesQuery;
 use Orm\Zed\ProductCategory\Persistence\SpyProductCategoryQuery;
+use Spryker\Zed\Event\Business\EventFacadeInterface;
 use Spryker\Zed\Kernel\AbstractBundleDependencyProvider;
 use Spryker\Zed\Kernel\Container;
 use Spryker\Zed\ProductCategoryStorage\Dependency\Facade\ProductCategoryStorageToCategoryBridge;
@@ -49,6 +50,8 @@ class ProductCategoryStorageDependencyProvider extends AbstractBundleDependencyP
      */
     public const FACADE_STORE = 'FACADE_STORE';
 
+    public const string FACADE_EVENT = 'FACADE_EVENT';
+
     /**
      * @var string
      */
@@ -85,6 +88,7 @@ class ProductCategoryStorageDependencyProvider extends AbstractBundleDependencyP
         $container = $this->addCategoryFacade($container);
         $container = $this->addStoreFacade($container);
         $container = $this->addEventBehaviorFacade($container);
+        $container = $this->addEventFacade($container);
 
         return $container;
     }
@@ -116,6 +120,15 @@ class ProductCategoryStorageDependencyProvider extends AbstractBundleDependencyP
     {
         $container->set(static::FACADE_EVENT_BEHAVIOR, function (Container $container) {
             return new ProductCategoryStorageToEventBehaviorFacadeBridge($container->getLocator()->eventBehavior()->facade());
+        });
+
+        return $container;
+    }
+
+    protected function addEventFacade(Container $container): Container
+    {
+        $container->set(static::FACADE_EVENT, function (Container $container): EventFacadeInterface {
+            return $container->getLocator()->event()->facade();
         });
 
         return $container;

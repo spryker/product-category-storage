@@ -60,8 +60,12 @@ interface ProductCategoryStorageFacadeInterface
      * - Finds all category IDs related to category store IDs.
      * - Queries all product abstract IDs related to categories.
      * - Queries all productCategories with the given productAbstractIds.
-     * - Stores data as json encoded to storage table.
-     * - Sends a copy of data to queue based on module config.
+     * - Up to {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishThreshold()} distinct product abstracts:
+     *   - Stores data as json encoded to storage table.
+     *   - Sends a copy of data to queue based on module config.
+     * - Above the threshold, stores nothing in this call. Triggers a `ProductCategory.category.publish` event
+     *   for each product abstract instead, in bulks of {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishEventChunkSize()}.
+     *   The product category publish listener then stores the same data in later queue tasks.
      *
      * @api
      *
@@ -77,8 +81,12 @@ interface ProductCategoryStorageFacadeInterface
      * - Finds all category IDs related to category IDs.
      * - Queries all product abstract IDs related to categories.
      * - Queries all productCategories with the given productAbstractIds.
-     * - Stores data as json encoded to storage table.
-     * - Sends a copy of data to queue based on module config.
+     * - Up to {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishThreshold()} distinct product abstracts:
+     *   - Stores data as json encoded to storage table.
+     *   - Sends a copy of data to queue based on module config.
+     * - Above the threshold, stores nothing in this call. Triggers a `ProductCategory.category.publish` event
+     *   for each product abstract instead, in bulks of {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishEventChunkSize()}.
+     *   The product category publish listener then stores the same data in later queue tasks.
      *
      * @api
      *
@@ -109,8 +117,12 @@ interface ProductCategoryStorageFacadeInterface
      * - Extracts category IDs from the $eventTransfers created by category attribute events.
      * - Finds all related category IDs.
      * - Queries all product abstract IDs related to categories.
-     * - Stores data as json encoded to storage table.
-     * - Sends a copy of data to queue based on module config.
+     * - Up to {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishThreshold()} distinct product abstracts:
+     *   - Stores data as json encoded to storage table.
+     *   - Sends a copy of data to queue based on module config.
+     * - Above the threshold, stores nothing in this call. Triggers a `ProductCategory.category.publish` event
+     *   for each product abstract instead, in bulks of {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishEventChunkSize()}.
+     *   The product category publish listener then stores the same data in later queue tasks.
      *
      * @api
      *
@@ -126,8 +138,12 @@ interface ProductCategoryStorageFacadeInterface
      * - Extracts category IDs from the $eventTransfers.
      * - Finds all related category IDs.
      * - Queries all product abstract IDs related to categories.
-     * - Stores data as json encoded to storage table.
-     * - Sends a copy of data to queue based on module config.
+     * - Up to {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishThreshold()} distinct product abstracts:
+     *   - Stores data as json encoded to storage table.
+     *   - Sends a copy of data to queue based on module config.
+     * - Above the threshold, stores nothing in this call. Triggers a `ProductCategory.category.publish` event
+     *   for each product abstract instead, in bulks of {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishEventChunkSize()}.
+     *   The product category publish listener then stores the same data in later queue tasks.
      *
      * @api
      *
@@ -142,8 +158,12 @@ interface ProductCategoryStorageFacadeInterface
      * - Extracts category IDs from the $eventTransfers created by category node events.
      * - Finds all related category IDs.
      * - Queries all product abstract IDs related to categories.
-     * - Stores data as json encoded to storage table.
-     * - Sends a copy of data to queue based on module config.
+     * - Up to {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishThreshold()} distinct product abstracts:
+     *   - Stores data as json encoded to storage table.
+     *   - Sends a copy of data to queue based on module config.
+     * - Above the threshold, stores nothing in this call. Triggers a `ProductCategory.category.publish` event
+     *   for each product abstract instead, in bulks of {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishEventChunkSize()}.
+     *   The product category publish listener then stores the same data in later queue tasks.
      *
      * @api
      *
@@ -158,8 +178,12 @@ interface ProductCategoryStorageFacadeInterface
      * - Extracts category IDs from the $eventTransfers created by category events.
      * - Finds all related category IDs.
      * - Queries all product abstract IDs related to categories.
-     * - Stores data as json encoded to storage table.
-     * - Sends a copy of data to queue based on module config.
+     * - Up to {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishThreshold()} distinct product abstracts:
+     *   - Stores data as json encoded to storage table.
+     *   - Sends a copy of data to queue based on module config.
+     * - Above the threshold, stores nothing in this call. Triggers a `ProductCategory.category.publish` event
+     *   for each product abstract instead, in bulks of {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishEventChunkSize()}.
+     *   The product category publish listener then stores the same data in later queue tasks.
      *
      * @api
      *
@@ -175,8 +199,12 @@ interface ProductCategoryStorageFacadeInterface
      * - Extracts category IDs from the $eventTransfers created by category events.
      * - Finds all related category IDs.
      * - Queries all product abstract IDs related to categories.
-     * - Stores data as json encoded to storage table.
-     * - Sends a copy of data to queue based on module config.
+     * - Up to {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishThreshold()} distinct product abstracts:
+     *   - Stores data as json encoded to storage table.
+     *   - Sends a copy of data to queue based on module config.
+     * - Above the threshold, stores nothing in this call. Triggers a `ProductCategory.category.publish` event
+     *   for each product abstract instead, in bulks of {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishEventChunkSize()}.
+     *   The product category publish listener then stores the same data in later queue tasks.
      *
      * @api
      *
@@ -192,8 +220,12 @@ interface ProductCategoryStorageFacadeInterface
      * - Finds all category IDs related to category node IDs.
      * - Finds all related category IDs.
      * - Queries all product abstract IDs related to categories.
-     * - Stores data as json encoded to storage table.
-     * - Sends a copy of data to queue based on module config.
+     * - Up to {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishThreshold()} distinct product abstracts:
+     *   - Stores data as json encoded to storage table.
+     *   - Sends a copy of data to queue based on module config.
+     * - Above the threshold, stores nothing in this call. Triggers a `ProductCategory.category.publish` event
+     *   for each product abstract instead, in bulks of {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishEventChunkSize()}.
+     *   The product category publish listener then stores the same data in later queue tasks.
      *
      * @api
      *
@@ -209,8 +241,12 @@ interface ProductCategoryStorageFacadeInterface
      * - Extracts category IDs from the $eventTransfers created by category events.
      * - Finds all category IDs related to category IDs.
      * - Queries all product abstract IDs related to categories.
-     * - Stores data as json encoded to storage table.
-     * - Sends a copy of data to queue based on module config.
+     * - Up to {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishThreshold()} distinct product abstracts:
+     *   - Stores data as json encoded to storage table.
+     *   - Sends a copy of data to queue based on module config.
+     * - Above the threshold, stores nothing in this call. Triggers a `ProductCategory.category.publish` event
+     *   for each product abstract instead, in bulks of {@link \Spryker\Zed\ProductCategoryStorage\ProductCategoryStorageConfig::getCategoryProductAbstractPublishEventChunkSize()}.
+     *   The product category publish listener then stores the same data in later queue tasks.
      *
      * @api
      *

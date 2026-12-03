@@ -23,4 +23,9 @@ interface ProductCategoryStorageWriterInterface
      * @return void
      */
     public function writeCollectionByRelatedCategories(array $categoryIds, bool $allowEmptyCategories): void;
+
+    /**
+     * @param array<int> $productAbstractIds
+     */
+    public function writeCategoryProductAbstractCollection(array $productAbstractIds): void;
 }
